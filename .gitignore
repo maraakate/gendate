@@ -1,0 +1,13 @@
+Debug/
+Release/
+*.log
+*.ncb
+*.opt
+*.plg
+*.suo
+*.user
+*.aps
+*.clw
+*.pdb
+GIT_LAST_COMMIT.H
+gendate.exe
