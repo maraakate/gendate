@@ -1,0 +1,25 @@
+CXX = g++
+
+ifeq ($(DEBUG),1)
+CFLAGS = -g -O0
+else
+CFLAGS = -O2 -DNDEBUG -fomit-frame-pointer
+endif
+
+CFLAGS +=-m32 -Wall -Werror -fwrapv
+
+LFLAGS = -m32
+
+OBJECTS = main.cpp
+
+all: gendate.exe
+
+clean:
+	rm -f *.o
+	rm gendate.exe
+
+gendate.exe: $(OBJECTS)
+	$(CXX) $(OBJECTS) -lm $(LFLAGS) -o gendate.exe
+
+%.o: %.cpp
+	$(CXX) $(CFLAGS) -c $< -o $@
